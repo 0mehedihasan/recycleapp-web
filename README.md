@@ -1,113 +1,172 @@
 # ♻️ Recycle App
 
-The **Recycle App** is a Flutter-based mobile and web application designed to simplify and encourage the recycling process. It connects users who want to dispose of recyclable items with administrators who manage collection and reward users with points that can be redeemed.
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Flutter](https://img.shields.io/badge/Flutter-3.7+-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
+[![Firebase](https://img.shields.io/badge/Firebase-Backend-FFCA28?logo=firebase&logoColor=black)](https://firebase.google.com)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+
+A **Flutter-based mobile and web application** that simplifies and encourages recycling. Users submit recyclable items, admins manage collection and approval, and users earn redeemable points — all powered by Firebase.
+
 ## 📽️ Demo
+
 [![Recycle App Demo](https://img.youtube.com/vi/N53CP5FF_cQ/0.jpg)](https://youtu.be/N53CP5FF_cQ)
-> 🔗 Click the image to watch the video demo on YouTube.
->
-## SHA1 KEY
-- Go to Terminal
-First code:
-```info
-keytool -genkeypair -v -keystore "$env:USERPROFILE\.android\debug.keystore" -alias androiddebugkey -storepass android -keypass android -keyalg RSA -keysize 2048 -validity 10000
-```
-Second code:
-```info
-keytool -list -v -alias androiddebugkey -keystore "$env:USERPROFILE\.android\debug.keystore" -storepass android -keypass android
-```
-## 👤 User Features
 
-### 🔐 Google Sign-In
-Users can securely sign in using their Google accounts.
-
-### 🏠 Home Dashboard
-After logging in, users see a dashboard featuring recycling categories:
-- Plastic
-- Paper
-- Battery
-- Glass
-
-### 📤 Submit Recycling Request
-Users can:
-- Select a category
-- Upload an image of the recyclable item (via device gallery)
-- Enter pickup address
-- Specify quantity
-- Provide a phone number
-
-Submitted requests will appear in the **Pending Requests** section until reviewed.
-
-### 🏆 Points System
-- Users earn points once an admin approves their recycling request.
-- Points are shown on the **Points** page.
-
-### 💸 Redeem Points
-Users can:
-- Enter the number of points to redeem
-- Provide a **bKash number** for withdrawal
+> Click the image to watch a video demo on YouTube.
 
 ---
 
-## 👨‍💼 Admin Features
+## 📑 Table of Contents
 
-### 🔐 Manual Login
-Admins log in with a username and password.
+- [Features](#-features)
+- [Tech Stack](#-tech-stack)
+- [Project Structure](#-project-structure)
+- [Getting Started](#-getting-started)
+  - [Prerequisites](#prerequisites)
+  - [Installation](#installation)
+  - [Firebase Setup](#firebase-setup)
+  - [Running the App](#running-the-app)
+- [Firestore Database Schema](#-firestore-database-schema)
+- [Contributing](#-contributing)
+- [Reporting Issues](#-reporting-issues)
+- [License](#-license)
+- [Contact](#-contact)
 
-### 🖥️ Admin Dashboard
-Includes the following options:
-- **Approval Requests** – View and manage submitted recycling requests
-- **Redeem Requests** – View and approve user point redemption
-- **Logout** – Sign out of admin session
+---
 
-### ✅ Request Approval
-- Admins can view full request details submitted by users.
-- Upon approval, the request moves to the **History** section.
+## ✨ Features
 
-### 💰 Redeem Approval
-- Admins can view redemption requests.
-- Approved redemptions are also added to the **History**.
+### User
 
-## 🔧 Technologies Used
-- **Flutter** (Mobile/Web Development)
-- **Firebase Authentication** (Google Sign-In)
-- **Firebase Firestore** (Database)
-- **Firebase Storage** (Image upload)
-- **Firebase Cloud Functions** *(optional for advanced logic)
+| Feature | Description |
+|---------|-------------|
+| **Google Sign-In** | Secure authentication via Google accounts |
+| **Home Dashboard** | Browse recycling categories — Plastic, Paper, Battery, Glass |
+| **Submit Request** | Upload an image, enter address, quantity, and phone number |
+| **Points System** | Earn points when an admin approves a recycling request |
+| **Redeem Points** | Convert points to BDT via bKash withdrawal |
+| **Profile** | View profile info, points balance, and manage account |
 
-## 🛠️ Setup and Installation
-### ✅ Prerequisites
-- [Flutter SDK](https://flutter.dev/docs/get-started/install)
-- [Firebase CLI](https://firebase.google.com/docs/cli)
-- Node.js & npm (required for Firebase CLI)
-### 📦 Steps
-#### 1. Clone the Repository
+### Admin
+
+| Feature | Description |
+|---------|-------------|
+| **Manual Login** | Username/password authentication |
+| **Approval Requests** | Review, approve, or reject user recycling submissions |
+| **Redeem Requests** | Process user point redemption requests |
+| **History** | View all approved requests and redemptions |
+
+---
+
+## 🔧 Tech Stack
+
+| Technology | Purpose |
+|------------|---------|
+| [Flutter](https://flutter.dev) | Cross-platform UI framework (mobile + web) |
+| [Dart](https://dart.dev) | Programming language (SDK ≥ 3.7.0) |
+| [Firebase Auth](https://firebase.google.com/docs/auth) | User authentication (Google Sign-In) |
+| [Cloud Firestore](https://firebase.google.com/docs/firestore) | NoSQL real-time database |
+| [Firebase Storage](https://firebase.google.com/docs/storage) | Image uploads |
+| [google_sign_in](https://pub.dev/packages/google_sign_in) | Google OAuth integration |
+| [image_picker](https://pub.dev/packages/image_picker) | Camera/gallery image selection |
+| [shared_preferences](https://pub.dev/packages/shared_preferences) | Local key-value storage |
+| [curved_navigation_bar](https://pub.dev/packages/curved_navigation_bar) | Bottom navigation UI |
+| [intl](https://pub.dev/packages/intl) | Date/time formatting |
+
+---
+
+## 📁 Project Structure
+
+```
+recycleapp-web/
+├── lib/
+│   ├── main.dart                  # App entry point & Firebase init
+│   ├── Admin/
+│   │   ├── admin_login.dart       # Admin login page
+│   │   ├── home_admin.dart        # Admin dashboard
+│   │   ├── admin_approval.dart    # Approve/reject recycling requests
+│   │   └── admin_reedem.dart      # Approve/reject redemption requests
+│   ├── pages/
+│   │   ├── onboarding.dart        # Welcome screen
+│   │   ├── login.dart             # Login (User / Admin)
+│   │   ├── bottomnav.dart         # Bottom navigation container
+│   │   ├── home.dart              # User home dashboard
+│   │   ├── upload_item.dart       # Submit recycling request form
+│   │   ├── points.dart            # Points balance & redemption
+│   │   └── profile.dart           # User profile & settings
+│   └── services/
+│       ├── auth.dart              # Firebase Auth & Google Sign-In
+│       ├── database.dart          # Firestore CRUD operations
+│       ├── shared_pref.dart       # SharedPreferences helper
+│       └── widget_support.dart    # Reusable text styles
+├── images/                        # App image assets
+├── web/                           # Web-specific config (index.html, manifest)
+├── android/                       # Android platform config
+├── test/                          # Widget tests
+├── pubspec.yaml                   # Dependencies & project metadata
+├── analysis_options.yaml          # Dart lint rules
+└── LICENSE                        # MIT License
+```
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- [Flutter SDK](https://docs.flutter.dev/get-started/install) (≥ 3.7.0)
+- [Firebase CLI](https://firebase.google.com/docs/cli) (`npm install -g firebase-tools`)
+- A [Firebase project](https://console.firebase.google.com/) with **Authentication**, **Firestore**, and **Storage** enabled
+- (Android) A debug SHA-1 key for Google Sign-In
+
+<details>
+<summary><strong>Generate Android debug SHA-1 key</strong></summary>
+
 ```bash
-git clone https://github.com/0mehedihasan/recycleapp-web
-cd recycleapp
-````
-#### 2. Install Dependencies
+# Generate debug keystore (if not present)
+keytool -genkeypair -v -keystore ~/.android/debug.keystore \
+  -alias androiddebugkey -storepass android -keypass android \
+  -keyalg RSA -keysize 2048 -validity 10000
+
+# List SHA-1 fingerprint
+keytool -list -v -alias androiddebugkey \
+  -keystore ~/.android/debug.keystore \
+  -storepass android -keypass android
+```
+
+Add the SHA-1 fingerprint to your Firebase project under **Project Settings → Your Apps → Android**.
+</details>
+
+### Installation
+
 ```bash
+# 1. Fork the repository (see Contributing below), then clone your fork
+git clone https://github.com/<your-username>/recycleapp-web.git
+cd recycleapp-web
+
+# 2. Install Flutter dependencies
 flutter pub get
 ```
-#### 3. Firebase Project Setup
-##### Create Firebase Project
-* Go to [Firebase Console](https://console.firebase.google.com/).
-* Create a new project.
-##### Add Android App
-* Register Android App in Firebase.
-* Download `google-services.json` and place it in `android/app/`.
-##### Add iOS App
-* Register iOS App.
-* Download `GoogleService-Info.plist` and place it in `ios/Runner/`.
 
-##### Add Web App
-* Register a Web App.
-* Configure Firebase in your Flutter Web project manually if necessary.
-#### 4. Firestore Database Setup
-##### Create Database
-* In Firebase Console, go to **Firestore Database**.
-* Click **Create database** → Start in **Test Mode**.
-##### Example Firestore Security Rules (for development)
+### Firebase Setup
+
+1. **Create a Firebase project** at [console.firebase.google.com](https://console.firebase.google.com/).
+2. **Enable services:**
+   - **Authentication** → Sign-in method → Google
+   - **Firestore Database** → Create database (start in Test mode for development)
+   - **Storage** → Get started
+3. **Add platform apps:**
+
+   | Platform | Steps |
+   |----------|-------|
+   | Android | Register app → Download `google-services.json` → Place in `android/app/` |
+   | iOS | Register app → Download `GoogleService-Info.plist` → Place in `ios/Runner/` |
+   | Web | Register app → Copy config into `lib/main.dart` Firebase options |
+
+4. **Update Firebase config** in `lib/main.dart` with your project's credentials.
+
+<details>
+<summary><strong>Firestore security rules (development)</strong></summary>
+
 ```js
 rules_version = '2';
 service cloud.firestore {
@@ -118,130 +177,117 @@ service cloud.firestore {
   }
 }
 ```
-**Important**: For production, use more granular rules like:
-```js
-rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    // User data
-    match /users/{userId}/{documents=**} {
-      allow read, write: if request.auth != null && request.auth.uid == userId;
-    }
 
-    // Admin items
-    match /adminItems/{document=**} {
-      allow read, write: if request.auth != null;
-    }
+> ⚠️ **Do not use these rules in production.** See the [Firebase security rules guide](https://firebase.google.com/docs/firestore/security/get-started) for production-ready rules.
+</details>
 
-    // User uploaded items
-    match /userUploadItems/{userId}/{documentId} {
-      allow read: if request.auth != null;
-      allow write: if request.auth != null && request.auth.uid == userId;
-    }
-  }
-}
-```
-## ▶️ Running the App
-### 📱 For Android/iOS
+### Running the App
+
 ```bash
+# Android / iOS
 flutter run
-```
-### 🌐 For Web
-```bash
+
+# Web
 flutter run -d chrome
+
+# Analyze code
+flutter analyze
+
+# Run tests
+flutter test
 ```
-## ♻️ Recycle App – Firebase Firestore Structure
-### 📦 Collections & Documents
-
-### 🔹 `users` Collection
-
-Each document represents a registered user.
-
-**Document ID:** `userId`
-
-**Fields:**
-- `UserId`: string (Primary Key)
-- `Id`: string (Auth or internal ID)
-- `Points`: string
-- `email`: string
-- `image`: string (Profile photo URL)
-- `name`: string
-
-#### 🔸 Sub-Collection: `userUploadItems`
-**Path:** `users/{userId}/userUploadItems/{itemId}`
-
-**Fields:**
-- `Image`: string (URL)
-- `Address`: string
-- `PhoneNumber`: string
-- `Quantity`: string
-- `UserId`: string
-- `Name`: string
-- `Category`: string (Plastic, Paper, Battery, Glass)
-- `Status`: `"Pending"` / `"Approved"`
-- `ApprovedAt`: timestamp
 
 ---
 
-### 🔹 `adminItems` Collection
+## 🗄️ Firestore Database Schema
 
-**Path:** `adminItems/{itemId}`  
-Mirrors data from user requests for admin access.
+| Collection | Document ID | Key Fields | Notes |
+|------------|------------|------------|-------|
+| `users` | Firebase UID | `name`, `email`, `image`, `Points`, `UserId` | Registered users |
+| `users/{uid}/Items` | Auto | `Category`, `Image`, `Address`, `Quantity`, `PhoneNumber`, `Status` | User recycling submissions |
+| `Requests` | Auto | *(mirrors Items)* | Admin-facing copy of submissions |
+| `users/{uid}/Reedem` | Auto | `Points`, `BkashNumber`, `Status`, `Date` | User redemption requests |
+| `Reedem` | Auto | *(mirrors user Reedem)* | Admin-facing copy of redemptions |
+| `admin` | Admin ID | `id`, `password` | Admin credentials |
 
-**Fields:** *(Same as userUploadItems)*
+**Entity relationships:**
 
----
-
-### 🔹 `redeem` Collection
-
-**Document ID:** Auto-generated
-
-**Fields:**
-- `BDT_Equivalent`: string
-- `BkashNumber`: string
-- `Date`: string
-- `Name`: string
-- `Points`: string
-- `RedeemedAt`: timestamp
-- `Status`: `"Pending"` / `"Approved"` / `"Rejected"`
-- `UserId`: string (FK → `users/UserId`)
+- **User → Items**: One-to-Many (a user submits multiple recycling requests)
+- **User → Reedem**: One-to-Many (a user redeems points multiple times)
+- **Admin → Requests / Reedem**: One-to-Many (admin approves or rejects)
 
 ---
 
-### 🔹 `admin` Collection
+## 🤝 Contributing
 
-**Document ID:** `id` (admin identifier)
+Contributions are welcome! Whether you fix a bug, improve documentation, or add a new feature — every contribution helps.
 
-**Fields:**
-- `id`: string (Primary Key)
-- `password`: string (if storing in Firestore; recommend using Firebase Auth instead)
+### How to Contribute
+
+1. **Fork** the repository
+2. **Create a branch** for your change:
+   ```bash
+   git checkout -b feature/your-feature-name
+   ```
+3. **Make your changes** and ensure:
+   - Code follows existing style (run `flutter analyze` with zero issues)
+   - Existing tests pass (`flutter test`)
+   - New features include tests where practical
+4. **Commit** with a clear message:
+   ```bash
+   git commit -m "feat: add feature description"
+   ```
+5. **Push** to your fork and **open a Pull Request** against `main`
+
+### Contribution Ideas
+
+Here are some ways you can help improve the project:
+
+- 🐛 **Bug fixes** — Check [open issues](https://github.com/0mehedihasan/recycleapp-web/issues) for reported bugs
+- 🧪 **Tests** — Add unit, widget, or integration tests (test coverage is currently minimal)
+- 🌐 **Internationalization** — Add multi-language support
+- 🎨 **UI/UX improvements** — Refine layouts, animations, or accessibility
+- 📱 **iOS support** — Test and fix any iOS-specific issues
+- 📷 **Firebase Storage integration** — Complete image upload to cloud storage
+- 🔒 **Security** — Improve Firestore rules, move credentials to environment config
+- 📖 **Documentation** — Improve inline code docs or this README
+
+### Commit Message Convention
+
+This project follows a simple convention for commit messages:
+
+| Prefix | Purpose |
+|--------|---------|
+| `feat:` | New feature |
+| `fix:` | Bug fix |
+| `docs:` | Documentation changes |
+| `style:` | Code style / formatting (no logic change) |
+| `refactor:` | Code restructuring (no feature change) |
+| `test:` | Adding or updating tests |
+| `chore:` | Build, CI, or tooling changes |
 
 ---
 
-## 🔗 Entity Relationships
+## 🐛 Reporting Issues
 
-| Relationship        | From         | To           | Type        | Description                          |
-|---------------------|--------------|--------------|-------------|--------------------------------------|
-| User → Request       | User.UserId  | Request.UserId | One-to-Many | A user can submit multiple requests  |
-| User → Redeem        | User.UserId  | Redeem.UserId | One-to-Many | A user can redeem points multiple times |
-| Admin → Request      | Admin.id     | Request       | One-to-Many | Admin approves or rejects requests   |
-| Admin → Redeem       | Admin.id     | Redeem        | One-to-Many | Admin processes redemption requests  |
+Found a bug or have a feature request? Please [open an issue](https://github.com/0mehedihasan/recycleapp-web/issues/new) and include:
 
+- A clear title and description
+- Steps to reproduce (for bugs)
+- Expected vs actual behavior
+- Screenshots or logs if applicable
+- Your environment (Flutter version, OS, device)
 
-## 📌 Notes
-
-- 🔐 **Security Rules**: Ensure Firestore rules restrict access based on roles (`user` vs `admin`). Do not use development rules in production.
-- 📦 **Firebase Storage**: Image upload is intended to use Firebase Storage (currently commented out).
-- 💰 **Points Conversion**: The rate of Points → BDT is configurable in backend logic or admin settings.
-- ✅ **Admin Actions**: Admins update statuses (approved/redeemed), which reflect in user views and points.
-
-
-## 🤝 Contributions
-Feel free to fork the repo, make improvements, and submit pull requests!
 ---
+
+## 📜 License
+
+This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
+
+---
+
 ## 📧 Contact
-For questions, issues, or suggestions, reach out at:
+
 **Md Mehedi Hasan**
 📩 [mdmehedihasansr@gmail.com](mailto:mdmehedihasansr@gmail.com)
-## 📜 License
-This project is licensed under the MIT License – see the `LICENSE` file for details.
+🔗 [github.com/0mehedihasan](https://github.com/0mehedihasan)
